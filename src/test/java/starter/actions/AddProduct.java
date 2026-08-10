@@ -10,7 +10,7 @@ import java.util.List;
 
 
 public class AddProduct extends UIInteractionSteps {
-/*
+
     @Step("he add products to the shopping car'")
     public void addFish() {
         find(SaucedemoPage.FISH_PRODUCTS).click();

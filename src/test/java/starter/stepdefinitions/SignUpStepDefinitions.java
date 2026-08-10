@@ -5,13 +5,12 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.annotations.Steps;
 import org.hamcrest.MatcherAssert;
-import starter.actions.AddProduct;
 import starter.actions.FillOutTheForm;
 import starter.actions.NavigateSteps;
 
 import static net.serenitybdd.core.Serenity.getDriver;
 
-public class AutenticationStepDefinitions {
+public class SignUpStepDefinitions {
 
     @Steps
     NavigateSteps navigate;
