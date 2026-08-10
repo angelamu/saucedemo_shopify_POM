@@ -16,5 +16,6 @@ public class AutenticateSteps {
         loginPage.enterEmail(email);
         loginPage.enterPassword(password);
         loginPage.clickSigIn();
+        saucedemoPage.clickHome();
     }
 }

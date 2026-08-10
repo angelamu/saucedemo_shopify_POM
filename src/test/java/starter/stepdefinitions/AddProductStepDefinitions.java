@@ -7,7 +7,6 @@ import io.cucumber.java.en.When;
 import net.serenitybdd.annotations.Steps;
 import starter.actions.AddProduct;
 import starter.actions.AutenticateSteps;
-import starter.actions.FillOutTheForm;
 import starter.actions.NavigateSteps;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -34,12 +33,12 @@ public class AddProductStepDefinitions {
     }
     @And("he add products to the shopping car")
     public void he_add_products_to_the_shopping_car() {
-        addProduct.addFish();
+        addProduct.addProductToCar();
     }
 
     @Then("he should see the products in the car")
     public void he_should_see_the_products_in_the_car() {
-        //assertThat(addProduct.getProductsResults()).anyMatch(title -> title.contains("EST-1"));
+        assertThat(addProduct.getProductsResults()).anyMatch(title -> title.contains("EST-1"));
     }
 
 }

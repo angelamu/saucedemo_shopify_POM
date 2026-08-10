@@ -10,16 +10,22 @@ import java.util.List;
 
 
 public class AddProduct extends UIInteractionSteps {
+    SaucedemoPage saucedemoPage;
 
+    CatalogPage catalogPage;
     @Step("he add products to the shopping car'")
-    public void addFish() {
-        find(SaucedemoPage.FISH_PRODUCTS).click();
-        find(CatalogPage.FIRST_PRODUCT).click();
-        find(CatalogPage.BTN_ADD_TO_CART).click();
+    public void addProductToCar() {
+        saucedemoPage.clickFirstProduct();
+        catalogPage.clickBtnAddToCar();
+        saucedemoPage.clickHome();
+        saucedemoPage.clickSecondProduct();
+        catalogPage.clickBtnAddToCar();
+        saucedemoPage.clickHome();
+        saucedemoPage.clickMyCart();
     }
 
     @Step("he should see the products in the car")
     public List<String> getProductsResults() {
         return findAll(ShoppingCart.FIRST_PRODUCT_SHOPPING_CART).texts();
-    }*/
+    }
 }
