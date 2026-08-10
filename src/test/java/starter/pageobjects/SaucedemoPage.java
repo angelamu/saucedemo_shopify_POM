@@ -8,6 +8,8 @@ import org.openqa.selenium.By;
 public class SaucedemoPage extends PageObject {
 
     public static final By SIGN_UP_BUTTON = By.id("customer_register_link");
-    public static final By MY_CART_BUTTON = By.className("toggle-drawer cart desktop");
-
+    //public static final By MY_CART_BUTTON = By.className("toggle-drawer cart desktop");
+    public void clickSignUp() {
+        find(SIGN_UP_BUTTON).click();
+    }
 }

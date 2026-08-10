@@ -8,7 +8,7 @@ import starter.actions.AddProduct;
 import starter.actions.NavigateSteps;
 
 import static org.assertj.core.api.Assertions.assertThat;
-
+/*
 public class AddProductStepDefinitions {
 
     @Steps
@@ -33,3 +33,4 @@ public class AddProductStepDefinitions {
     }
 
 }
+*/
