@@ -51,7 +51,7 @@ public class LoginForApiPage {
 
         return getDriver().manage().getCookies();
     }
-
+/*
     public String getCsrfFromCookie(Set<Cookie> cookies) {
         for (Cookie cookie : cookies) {
             if ("authenticity_token".equals(cookie.getName())) {
@@ -59,8 +59,7 @@ public class LoginForApiPage {
             }
         }
         throw new RuntimeException("Authenticity token not found in cookies");
-    }
-
+    }*/
 }
 
 
