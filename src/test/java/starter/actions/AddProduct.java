@@ -17,15 +17,17 @@ public class AddProduct extends UIInteractionSteps {
     public void addProductToCar() {
         saucedemoPage.clickFirstProduct();
         catalogPage.clickBtnAddToCar();
+        catalogPage.esperarCarrito("(1)");
         saucedemoPage.clickHome();
         saucedemoPage.clickSecondProduct();
         catalogPage.clickBtnAddToCar();
+        catalogPage.esperarCarrito("(2)");
         saucedemoPage.clickHome();
         saucedemoPage.clickMyCart();
     }
-
+/*
     @Step("he should see the products in the car")
     public List<String> getProductsResults() {
         return findAll(ShoppingCart.FIRST_PRODUCT_SHOPPING_CART).texts();
-    }
+    }*/
 }

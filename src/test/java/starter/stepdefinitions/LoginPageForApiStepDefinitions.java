@@ -21,7 +21,7 @@ import starter.pageobjects.api.LoginForApiPage;
 import starter.util.SessionHelper;
 
 public class LoginPageForApiStepDefinitions {
-    private final LoginPage loginUI = new LoginPage();
+
     private final LoginForApiPage loginPage = new LoginForApiPage();
     private String username;
     private String password;
