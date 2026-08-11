@@ -3,6 +3,9 @@ package starter.pageobjects;
 import org.htmlunit.jetty.util.security.Password;
 import org.openqa.selenium.By;
 import net.serenitybdd.core.pages.PageObject;
+import org.openqa.selenium.Cookie;
+
+import java.util.Set;
 
 public class LoginPage extends PageObject {
 
@@ -21,4 +24,5 @@ public class LoginPage extends PageObject {
     public void clickSigIn() {
         find(SIG_IN_BUTTON).click();
     }
+
 }
