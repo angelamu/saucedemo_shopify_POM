@@ -32,5 +32,3 @@ public class CatalogPage extends PageObject {
 
 
 
-
-
