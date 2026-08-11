@@ -4,6 +4,9 @@ import net.serenitybdd.core.pages.PageObject;
 import org.openqa.selenium.By;
 
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class ShoppingCart extends PageObject {
 
@@ -16,6 +19,7 @@ public class ShoppingCart extends PageObject {
     public static final By COMPANY= By.name("company");
     public static final By ADDRESS= By.name("address1");
     public static final By APARTMENT= By.name("address2");
+    public static final By PRODUCT_LIST = By.xpath("//div[@role= 'table']");
 
     public static final By CITY= By.name("city");
     public static final By PROVINCIA= By.name("zone");
@@ -53,20 +57,34 @@ public class ShoppingCart extends PageObject {
     public void setCountrySelect(String country) {
         find(COUNTRY_SELECT).click();
     }
-    public void recargarYComprobarCarrito(String productoEsperado) {
-        // Recargar la página
+    public void recargarCarrito() {
+
         getDriver().navigate().refresh();
 
-        // Esperar a que el carrito se actualice
         waitForCondition()
                 .withTimeout(Duration.ofSeconds(10))
                 .pollingEvery(Duration.ofMillis(500))
-                .until(driver -> find(By.id("cart-items")).isVisible());
+                .until(driver -> find(PRODUCT_LIST ).isVisible());
+    }
+    public List<String> captureProducts() {
 
-        // Validar que el producto esperado está en el carrito
-        String carritoContenido = find(By.id("cart-items")).getText();
-        if (!carritoContenido.contains(productoEsperado)) {
-            throw new RuntimeException("El producto esperado no está en el carrito: " + productoEsperado);
+        List<String> productNames = findAll(PRODUCT_LIST).stream()
+                .map(element -> element.getText().trim())
+                .filter(line -> line.toLowerCase().contains("Description")) // Incluir solo líneas con "description"
+                .collect(Collectors.toList());
+
+        System.out.print("Captured products: " + productNames);
+        return productNames;
+
+    }
+
+    public void validateProducts(List<String> expectedProducts) {
+        List<String> actualProducts = captureProducts();
+
+        for (String expectedProduct : expectedProducts) {
+            if (!actualProducts.contains(expectedProduct)) {
+                throw new RuntimeException("El producto esperado no está en la lista: " + expectedProduct);
+            }
         }
     }
 }
