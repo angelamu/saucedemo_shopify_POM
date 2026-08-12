@@ -7,7 +7,7 @@ public class MakeCheckout {
     ShoppingCart shopincart;
 
     @Step("he fills out the delivery form in checkout pais {string}, first name {string}, last name {string}, company {string}, address {string},ciudad {string}, provincia {string}")
-    public void fillDeliveryForm(String pais , String first_name, String last_name , String company, String  address, String ciudad, String provincia) {
+    public void fillDeliveryForm(String pais, String first_name, String last_name, String company, String address, String ciudad, String provincia) {
         shopincart.clickBtnToChecKout();
         shopincart.clickBtnMyCart();
         shopincart.enterFirst_name(first_name);

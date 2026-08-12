@@ -13,6 +13,7 @@ public class SaucedemoPage extends PageObject {
     public static final By FIRST_PRODUCT = By.xpath("//div[@class = 'four columns alpha']");
     public static final By SECOND_PRODUCT = By.xpath("//div[@class = 'four columns omega']");
     public static final By MY_CART_BUTTON = By.xpath("//div[@id='minicart']");
+
     public void clickSignUp() {
         find(SIGN_UP_BUTTON).click();
     }
@@ -24,6 +25,7 @@ public class SaucedemoPage extends PageObject {
     public void clickHome() {
         find(HOME_BUTTON).click();
     }
+
     public void clickFirstProduct() {
         find(FIRST_PRODUCT).click();
     }

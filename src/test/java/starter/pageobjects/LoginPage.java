@@ -1,12 +1,8 @@
 package starter.pageobjects;
 
-import org.htmlunit.jetty.util.security.Password;
+
 import org.openqa.selenium.By;
 import net.serenitybdd.core.pages.PageObject;
-import org.openqa.selenium.Cookie;
-import org.openqa.selenium.WebDriver;
-
-import java.util.Set;
 
 public class LoginPage extends PageObject {
 

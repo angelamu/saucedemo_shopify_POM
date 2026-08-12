@@ -1,6 +1,6 @@
 package starter.actions;
 
-import io.cucumber.java.en.When;
+
 import net.serenitybdd.annotations.Step;
 import starter.pageobjects.LoginPage;
 import starter.pageobjects.SaucedemoPage;

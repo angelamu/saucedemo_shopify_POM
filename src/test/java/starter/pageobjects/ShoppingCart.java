@@ -15,17 +15,18 @@ public class ShoppingCart extends PageObject {
     public static final By COUNTRY_SELECT = By.name("countryCode");
     public static final By FIRST_NAME_INPUT = By.name("firstName");
     public static final By LAST_NAME_INPUT = By.name("lastName");
-    public static final By COMPANY= By.name("company");
-    public static final By ADDRESS= By.name("address1");
-    public static final By APARTMENT= By.name("address2");
+    public static final By COMPANY = By.name("company");
+    public static final By ADDRESS = By.name("address1");
+    public static final By APARTMENT = By.name("address2");
     public static final By PRODUCT_LIST = By.xpath("//div[@role='table']//div[contains(@class, '_1fragem5u _1fragemws dDm6x')]");
 
-    public static final By CITY= By.name("city");
-    public static final By PROVINCIA= By.name("zone");
+    public static final By CITY = By.name("city");
+    public static final By PROVINCIA = By.name("zone");
 
     public void clickBtnToChecKout() {
         find(CHECK_OUT_BTN).click();
     }
+
     public void clickBtnMyCart() {
         find(CHECKOUT_MY_CART_BTN).click();
     }
@@ -37,9 +38,11 @@ public class ShoppingCart extends PageObject {
     public void enterLast_name(String last_name) {
         find(LAST_NAME_INPUT).sendKeys(last_name);
     }
+
     public void enterCompany(String company) {
         find(COMPANY).sendKeys(company);
     }
+
     public void enterAddress(String address) {
         find(ADDRESS).sendKeys(address);
     }
@@ -47,6 +50,7 @@ public class ShoppingCart extends PageObject {
     public void enterCity(String city) {
         find(CITY).sendKeys(city);
     }
+
     public void enterProvincia(String provincia) {
         find(PROVINCIA).sendKeys(provincia);
     }
@@ -58,8 +62,9 @@ public class ShoppingCart extends PageObject {
         waitForCondition()
                 .withTimeout(Duration.ofSeconds(10))
                 .pollingEvery(Duration.ofMillis(500))
-                .until(driver -> find(PRODUCT_LIST ).isVisible());
+                .until(driver -> find(PRODUCT_LIST).isVisible());
     }
+
     public List<String> captureProducts() {
 
         List<String> productNames = findAll(PRODUCT_LIST).stream()
