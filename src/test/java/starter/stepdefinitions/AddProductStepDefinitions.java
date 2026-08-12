@@ -10,10 +10,6 @@ import starter.actions.AddProduct;
 import starter.actions.AutenticateSteps;
 import starter.actions.NavigateSteps;
 import starter.pageobjects.LoginPage;
-import starter.util.SessionHelper;
-
-import java.sql.DriverManager;
-
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class AddProductStepDefinitions {

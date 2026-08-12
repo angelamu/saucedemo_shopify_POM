@@ -4,8 +4,6 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import io.restassured.RestAssured;
-import io.restassured.http.ContentType;
 import io.restassured.http.Cookies;
 import io.restassured.response.Response;
 import net.serenitybdd.annotations.Steps;
@@ -13,7 +11,6 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.either;
 import static org.hamcrest.Matchers.equalTo;
 
-import net.serenitybdd.core.Serenity;
 import starter.actions.AutenticateSteps;
 import starter.actions.NavigateSteps;
 import starter.pageobjects.LoginPage;
@@ -41,13 +38,12 @@ public class LoginPageForApiStepDefinitions {
     public void the_user_has_valid_credentials(String email, String password) {
         autenticate.enterAutenticationDetails( email, password);
         this.sessionCookies = SessionHelper.extractRestAssuredCookies(loginPage.getSessionCookies());
-        //this.authenticityToken = loginPage.getCsrfFromCookie(sessionCookies);
-
         System.out.println("Session Cookies: " + sessionCookies);
 
     }
     @When("they send a POST request to the login endpoint")
     public void they_send_a_post_request_to_the_login_endpoint() {
+
         response = loginPage.login(username,password );
     }
     @Then("they should receive a {int} status code")
