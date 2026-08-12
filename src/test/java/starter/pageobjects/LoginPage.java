@@ -1,12 +1,12 @@
 package starter.pageobjects;
 
-import org.htmlunit.jetty.util.security.Password;
+
 import org.openqa.selenium.By;
 import net.serenitybdd.core.pages.PageObject;
 
 public class LoginPage extends PageObject {
 
-   public static final By EMAIL_FIELD = By.name("customer[email]");
+    public static final By EMAIL_FIELD = By.name("customer[email]");
     public static final By PASSWORD = By.name("customer[password]");
     public static final By SIG_IN_BUTTON = By.xpath("//input[@value = 'Sign In']");
 
@@ -21,4 +21,5 @@ public class LoginPage extends PageObject {
     public void clickSigIn() {
         find(SIG_IN_BUTTON).click();
     }
+
 }
