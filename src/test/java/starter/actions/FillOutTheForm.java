@@ -10,7 +10,7 @@ public class FillOutTheForm extends UIInteractionSteps {
     SaucedemoPage saucedemoPage;
 
     @Step("they complete the registration form with a valid first name, last name, email, and password'")
-    public void fillInFields(String first_name, String last_name,String email, String password) {
+    public void fillInFields(String first_name, String last_name, String email, String password) {
         saucedemoPage.clickSignUp();
         signUpPage.enterFirstName(first_name);
         signUpPage.enterLastName(last_name);
