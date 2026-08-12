@@ -4,7 +4,6 @@ import net.serenitybdd.core.pages.PageObject;
 import org.openqa.selenium.By;
 
 import java.time.Duration;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -44,9 +43,7 @@ public class ShoppingCart extends PageObject {
     public void enterAddress(String address) {
         find(ADDRESS).sendKeys(address);
     }
-    public void enterApartment(String apartment) {
-        find(APARTMENT).sendKeys(apartment);
-    }
+
     public void enterCity(String city) {
         find(CITY).sendKeys(city);
     }
@@ -54,9 +51,6 @@ public class ShoppingCart extends PageObject {
         find(PROVINCIA).sendKeys(provincia);
     }
 
-    public void setCountrySelect(String country) {
-        find(COUNTRY_SELECT).click();
-    }
     public void recargarCarrito() {
 
         getDriver().navigate().refresh();
@@ -78,15 +72,5 @@ public class ShoppingCart extends PageObject {
 
         return productNames;
 
-    }
-
-    public void validateProducts(List<String> expectedProducts) {
-        List<String> actualProducts = captureProducts();
-
-        for (String expectedProduct : expectedProducts) {
-            if (!actualProducts.contains(expectedProduct)) {
-                throw new RuntimeException("El producto esperado no está en la lista: " + expectedProduct);
-            }
-        }
     }
 }

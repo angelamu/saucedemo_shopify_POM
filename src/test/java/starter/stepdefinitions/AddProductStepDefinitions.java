@@ -4,28 +4,16 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import io.restassured.http.Cookies;
 import net.serenitybdd.annotations.Steps;
-import net.serenitybdd.core.Serenity;
-import org.openqa.selenium.Cookie;
 import starter.actions.AddProduct;
 import starter.actions.AutenticateSteps;
 import starter.actions.MakeCheckout;
 import starter.actions.NavigateSteps;
-import starter.pageobjects.LoginPage;
 import starter.pageobjects.ShoppingCart;
-import starter.pageobjects.api.LoginForApiPage;
-import starter.util.SessionHelper;
-
-import java.sql.DriverManager;
 import java.util.List;
-import java.util.Set;
-
-import static org.assertj.core.api.Assertions.assertThat;
 
 public class AddProductStepDefinitions {
 
-    private final LoginForApiPage loginPageApi = new LoginForApiPage();
     ShoppingCart shopingCart;
 
     @Steps
