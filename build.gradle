@@ -16,11 +16,21 @@ buildscript {
     }
 }
 
-
 apply plugin: 'java'
 apply plugin: 'eclipse'
 apply plugin: 'idea'
 apply plugin: "net.serenity-bdd.serenity-gradle-plugin"
+/*apply plugin: "io.qameta.allure" version '2.11.2'
+
+allure{
+    adapter.autoconfigure = true
+    version '2.20.1'
+
+    useJUnit5{
+        version = '2.20.1'
+    }
+
+}*/
 
 sourceCompatibility = 17
 targetCompatibility = 17

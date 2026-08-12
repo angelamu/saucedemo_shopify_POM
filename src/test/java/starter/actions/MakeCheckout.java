@@ -18,7 +18,6 @@ public class MakeCheckout {
         shopincart.enterProvincia(provincia);
         shopincart.recargarCarrito();
         shopincart.captureProducts();
-       //shopincart.validateProducts("Striped top", "Grey jacket");
 
     }
 }

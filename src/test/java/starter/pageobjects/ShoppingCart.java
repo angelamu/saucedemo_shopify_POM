@@ -19,7 +19,7 @@ public class ShoppingCart extends PageObject {
     public static final By COMPANY= By.name("company");
     public static final By ADDRESS= By.name("address1");
     public static final By APARTMENT= By.name("address2");
-    public static final By PRODUCT_LIST = By.xpath("//div[@role= 'table']");
+    public static final By PRODUCT_LIST = By.xpath("//div[@role='table']//div[contains(@class, '_1fragem5u _1fragemws dDm6x')]");
 
     public static final By CITY= By.name("city");
     public static final By PROVINCIA= By.name("zone");
@@ -70,10 +70,12 @@ public class ShoppingCart extends PageObject {
 
         List<String> productNames = findAll(PRODUCT_LIST).stream()
                 .map(element -> element.getText().trim())
-                .filter(line -> line.toLowerCase().contains("Description")) // Incluir solo líneas con "description"
+                .flatMap(text -> List.of(text.split("\\R")).stream())
+                .map(String::trim)
+                .filter(line -> !line.isEmpty())
+                .distinct()
                 .collect(Collectors.toList());
 
-        System.out.print("Captured products: " + productNames);
         return productNames;
 
     }

@@ -58,10 +58,13 @@ public class AddProductStepDefinitions {
         makeCheckout.fillDeliveryForm(pais, first_name, last_name, company, address, ciudad, provincia);
     }
     @Then("he should see the products in the car {string}, {string}")
-    public void he_should_see_the_products_in_the_car(String producto1, String producto2) {
-
-        List<String> expectedProducts = List.of(producto1, producto2);
-        shopingCart.validateProducts(expectedProducts);
+    public void he_should_see_the_products_in_the_car(String producto1, String producto2) { List<String> expectedProducts = List.of(producto1, producto2);
+        List<String> actualProducts = shopingCart.captureProducts();
+        for (String expectedProduct : expectedProducts) {
+            if (!actualProducts.contains(expectedProduct)) {
+                throw new RuntimeException("El producto esperado no está en la lista: " + expectedProduct);
+            }
+        }
     }
 
 }
